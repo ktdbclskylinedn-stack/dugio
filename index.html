@@ -1,0 +1,42 @@
+<form id="du-gio-form">
+  <h2>Phiếu chấm điểm dự giờ</h2>
+
+  <label>Họ tên GV được dự giờ</label>
+  <input type="text" name="tenGV" required>
+
+  <label>Lớp</label>
+  <input type="text" name="lop" required>
+
+  <label>Môn học</label>
+  <input type="text" name="mon" required>
+
+  <label>Nội dung bài dạy</label>
+  <textarea name="noiDung" required></textarea>
+
+  <label>Điểm chuyên môn (1-10)</label>
+  <input type="number" name="diemCM" min="1" max="10" required>
+
+  <label>Nhận xét</label>
+  <textarea name="nhanXet"></textarea>
+
+  <button type="submit">Gửi đánh giá</button>
+</form>
+
+<script>
+document.getElementById("du-gio-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(e.target);
+  const data = Object.fromEntries(formData.entries());
+
+  // Gửi dữ liệu tới n8n webhook
+  await fetch("https://n8n.skylineschool.edu.vn/webhook/du-gio", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  alert("Đã gửi phiếu dự giờ thành công!");
+  e.target.reset();
+});
+</script>
